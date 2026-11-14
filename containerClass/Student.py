@@ -18,14 +18,17 @@ class Student:
     def getSsn(self):
         return self.ssn
 
-    # def __gt__(self,rhs):
+    def __gt__(self,rhs):
+        return self.ssn > rhs.ssn
 
-    # def __ge__(self,rhs):
+    def __ge__(self,rhs):
+        return self.ssn >= rhs.ssn
 
-    # def __lt__(self,rhs):
+    def __lt__(self,rhs):
+        return self.ssn < rhs.ssn
 
-    # def __le__(self,rhs):
+    def __le__(self,rhs):
+        return self.ssn <= rhs.ssn
+
     #insert
     #traverse and print ars age
-    #delete
-    #retrive

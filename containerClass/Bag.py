@@ -119,62 +119,102 @@ class linked_list_Bag:
 #===================================
 #bst bag
 class branch:
-    def __init__(self,item=None):
-        pass
-
+    def __init__(self, item=None):
+        self.item = item
+        self.l = None
+        self.r = None
 
 
 class bst_Bag:
     def __init__(self):
         self.head = None
-        # self.size = 0
-        # 
-        pass
 
-
-    #recursively done
     def __iter__(self):
-        pass
-    
-    def delete(self):
-        pass
-    def retrive(self):
-        pass
+        yield from self.iterR(self.head)
 
-    #recusivly find it
-    def exists(self,item):
-        return existsR(self,item,c)
+    def iterR(self, c):
+        if c is not None:
+            yield from self.iterR(c.l)
+            yield c.item
+            yield from self.iterR(c.r)
 
-    def existsR(self,item,c):
-        #same as insert basically but when None is returned up the ladder
-        # then it's false but it the item get's returned then it's true
-        pass
+    def exists(self, item):
+        return self.existsR(item, self.head)
 
+    def existsR(self, item, c):
+        if c is None:
+            return False
+        if item == c.item:
+            return True
+        elif item < c.item:
+            return self.existsR(item, c.l)
+        else:
+            return self.existsR(item, c.r)
 
-    def insert(self,item):
+    def insert(self, item):
         if self.exists(item):
             return False
-        
-        self.head = self.insertR(self,item,self.head)
+        self.head = self.insertR(item, self.head)
         return True
 
-    def insertR(self,item,c):
-        if c == None:
+    def insertR(self, item, c):
+        if c is None:
             c = branch(item)
-        # < is overwritten
         elif item < c.item:
-            c.l = self.insertR(item,c.l)
+            c.l = self.insertR(item, c.l)
         else:
-            c.r = self.insertR(item,c.r)
+            c.r = self.insertR(item, c.r)
+        return c
+
+    def retrieve(self, item):
+        return self.retrieveR(item, self.head)
+
+    def retrieveR(self, item, c):
+        if c is None:
+            return None
+        if item == c.item:
+            return c.item
+        elif item < c.item:
+            return self.retrieveR(item, c.l)
+        else:
+            return self.retrieveR(item, c.r)
+
+    def delete(self, item):
+        if not self.exists(item):
+            return False
+        self.head = self.deleteR(item, self.head)
+        return True
+
+    def deleteR(self, item, c):
+        if c is None:
+            return None
+        if item < c.item:
+            c.l = self.deleteR(item, c.l)
+        elif item > c.item:
+            c.r = self.deleteR(item, c.r)
+        else:
+            # Case 1 & 2: No child or one child
+            if c.l is None:
+                return c.r
+            elif c.r is None:
+                return c.l
+
+            # Case 3: Two children -> replace with in-order successor (smallest in right subtree)
+            successor = c.r
+            while successor.l is not None:
+                successor = successor.l
+            c.item = successor.item
+            c.r = self.deleteR(successor.item, c.r)
         return c
 
     def getSize(self):
-        # he wants us to use recusion to count it not just have a variable
-        # return self.size
-        pass
+        return self.getSizeR(self.head)
 
-
-        
+    def getSizeR(self, c):
+        if c is None:
+            return 0
+        return 1 + self.getSizeR(c.l) + self.getSizeR(c.r) 
+#---------------------------
 
 class hash_Bag:
     def __init__(self):

@@ -1,17 +1,30 @@
 
 class Student:
-    def __init__(self, fName="", lName="",  email="", age=0, ssn=""):
+    def __init__(self, fName="", lName="",  email="", age=0, ssn=-1):
         self.fName = fName 
         self.lName = lName
         self.email = email
         self.age = int(age)
-        self.ssn = ssn
+        self.ssn = int(ssn.replace("-", ""))
 
     def __eq__(self, rhs):
+        if not isinstance(rhs, Student):
+            return False
         return self.ssn == rhs.ssn
+
+    def __hash__(self):
+        return hash(self.ssn)
 
     def getSsn(self):
         return self.ssn
+
+    # def __gt__(self,rhs):
+
+    # def __ge__(self,rhs):
+
+    # def __lt__(self,rhs):
+
+    # def __le__(self,rhs):
     #insert
     #traverse and print ars age
     #delete

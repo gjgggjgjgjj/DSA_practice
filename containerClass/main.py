@@ -1,11 +1,13 @@
-from Bag import first_Bag, linked_list_Bag
+from Bag import first_Bag, linked_list_Bag, bst_Bag, hash_Bag
 import time
 from Student import Student
 
 def main():
 
     # bag = first_Bag()
-    bag = linked_list_Bag()
+    # bag = linked_list_Bag()
+    # bag = bst_Bag()
+    bag = hash_Bag()
 
     startTime = time.time()
     #inserting the students

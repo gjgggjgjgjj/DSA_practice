@@ -5,20 +5,27 @@ class Graph:
         #this is a list of lists
         # self.numEdges = int(edges)
         self.neighbors= []
-        for i in vertices:
+        for i in range(vertices):
             appendingList = []
-            appendingList.append(i)
             self.neighbors.append(appendingList)
+        print("testing---- init neighbors")
+        self.printVertices()
+        print("\n-------\n")
 
+    def printVertices(self):
+        for i in range(len(self.neighbors)):
+            print("position",i,":",self.GetNeighbors(i))
 
-    def AddEdge(self,edge, vertex):
-        if (self.IsEdge(edge, vertex)):
+    def AddEdge(self, first, second):
+        if (self.IsEdge(first, second) or first == None or second == None):
             return
-        self.neighbors[vertex].append(edge)
+        first = int(first)
+        second = int(second)
+        self.neighbors[first].append(second)
         
     #checks if we have already added this edge
-    def IsEdge(self,edge, vertex):
-        if (edge in self.neighbors[vertex]):
+    def IsEdge(self,first, second):
+        if second in self.neighbors[first] or first == second:
             return True
         return False
 
@@ -26,11 +33,39 @@ class Graph:
         if (vertex > len(self.neighbors) or vertex < 0):
             return
         #no neighbors
-        if (len(self.neighbors[vertex[:]]) == 1):
-            return
-        return self.neighbors[vertex[1:]]
+        # if (len(self.neighbors[vertex[:]]) == 1):
+            # return
+        return self.neighbors[vertex]
 
     #breadth first search algorithms!!
     def FindShortestPath(self, start, end):
-        queue = []
+        if start == end:
+            return [start]
+
+        queue = [start]
+        checks = [-1] * len(self.neighbors)
+        checks[start] = start
+
+        while queue:
+            current = queue.pop(0)
+
+            #we found our goal
+            if current == end:
+                path = []
+                node = end
+                while node != start:
+                    path.append(node)
+                    node = checks[node]
+                path.append(start)
+                path.reverse()
+                return path
+
+            for neighbor in self.neighbors[current]:
+                if checks[neighbor] == -1:
+                    checks[neighbor] = current
+                    queue.append(neighbor)
+
+        return None
+
+
 
